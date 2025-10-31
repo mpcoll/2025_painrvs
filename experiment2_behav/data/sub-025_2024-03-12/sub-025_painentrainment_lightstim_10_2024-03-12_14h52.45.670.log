@@ -1,0 +1,24 @@
+1.3434 	WARNING 	We strongly recommend you activate the PTB sound engine in PsychoPy prefs as the preferred audio engine. Its timing is vastly superior. Your prefs are currently set to use ['sounddevice', 'PTB', 'pyo', 'pygame'] (in that order).
+14.8031 	EXP 	Created window1 = Window(allowGUI=True, allowStencil=False, autoLog=True, backendConf=UNKNOWN, bitsMode=UNKNOWN, blendMode='avg', bpc=(8, 8, 8), color=array([0, 0, 0]), colorSpace='rgb', depthBits=8, fullscr=<method-wrapper '__getattribute__' of attributeSetter object at 0x00000149D4ECE6A0>, gamma=None, gammaErrorPolicy='raise', lms=UNKNOWN, monitor=<psychopy.monitors.calibTools.Monitor object at 0x00000149D6DC33D0>, multiSample=False, name='window1', numSamples=2, pos=(0, 0), screen=0, size=array([1920, 1080]), stencilBits=0, stereo=False, units='height', useFBO=True, useRetina=False, viewOri=0.0, viewPos=None, viewScale=None, waitBlanking=True, winType='pyglet')
+14.8032 	EXP 	window1: mouseVisible = True
+14.8032 	EXP 	window1: mouseVisible = True
+14.8032 	EXP 	window1: Attempting to measure frame rate of screen (0) ...
+14.8032 	EXP 	window1: recordFrameIntervals = False
+14.8723 	EXP 	window1: recordFrameIntervals = True
+14.9490 	EXP 	Screen (0) actual frame rate measured at 144.22Hz
+14.9490 	EXP 	window1: recordFrameIntervals = False
+15.8795 	EXP 	Created text = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([1, 1, 1]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.05, italic=False, languageStyle='LTR', name='text', opacity=1.0, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text=str(...), units='height', win=Window(...), wrapWidth=1)
+15.8826 	EXP 	Created stim_start = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([1, 1, 1]), colorSpace='rgb', contrast=1.0, depth=-1.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.1, italic=False, languageStyle='LTR', name='stim_start', opacity=1.0, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='', units='height', win=Window(...), wrapWidth=1)
+15.8897 	EXP 	Created text_fin = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([1, 1, 1]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.1, italic=False, languageStyle='LTR', name='text_fin', opacity=1.0, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='Stimulation terminée. \n', units='height', win=Window(...), wrapWidth=1)
+15.8920 	EXP 	text: autoDraw = True
+35.7802 	DATA 	Keypress: p
+35.7808 	EXP 	text: autoDraw = False
+35.7808 	EXP 	stim_start: autoDraw = True
+635.7809 	EXP 	stim_start: autoDraw = False
+635.7809 	EXP 	text_fin: autoDraw = True
+658.6801 	DATA 	Mouse: Left button down, pos=(892,671)
+658.7425 	DATA 	Mouse:  Left button up, pos=(892,671)
+659.3190 	DATA 	Mouse: Left button down, pos=(1045,686)
+659.3886 	DATA 	Mouse:  Left button up, pos=(1045,686)
+661.7014 	DATA 	Keypress: escape
+662.2919 	EXP 	window1: mouseVisible = True

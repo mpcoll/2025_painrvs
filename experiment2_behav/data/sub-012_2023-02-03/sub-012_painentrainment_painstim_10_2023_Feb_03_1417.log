@@ -1,0 +1,551 @@
+39.5420 	EXP 	Created window1 = Window(allowGUI=True, allowStencil=False, autoLog=True, backendConf=UNKNOWN, bitsMode=UNKNOWN, blendMode='avg', bpc=(8, 8, 8), color=array([0, 0, 0]), colorSpace='rgb', depthBits=8, fullscr=<method-wrapper '__getattribute__' of attributeSetter object at 0x00000244D01B22E8>, gamma=None, gammaErrorPolicy='raise', lms=UNKNOWN, monitor=<psychopy.monitors.calibTools.Monitor object at 0x00000244D0206710>, multiSample=False, name='window1', numSamples=2, pos=[0.0, 0.0], screen=0, size=array([1360,  768]), stencilBits=0, stereo=False, units='height', useFBO=True, useRetina=False, viewOri=0.0, viewPos=None, viewScale=None, waitBlanking=True, winType='pyglet')
+39.5421 	EXP 	window1: mouseVisible = True
+39.5421 	EXP 	window1: recordFrameIntervals = False
+39.6108 	EXP 	window1: recordFrameIntervals = True
+39.6878 	EXP 	window1: recordFrameIntervals = False
+40.0758 	EXP 	Created text_9 = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.05, italic=False, languageStyle='LTR', name='text_9', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text=str(...), units='height', win=Window(...), wrapWidth=1)
+40.0759 	EXP 	window1: mouseVisible = False
+40.0844 	EXP 	Created connect = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.05, italic=False, languageStyle='LTR', name='connect', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text=str(...), units='height', win=Window(...), wrapWidth=1)
+40.1093 	EXP 	Created text_welcome_ = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.05, italic=False, languageStyle='LTR', name='text_welcome_', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text=str(...), units='height', win=Window(...), wrapWidth=1.5)
+40.1147 	EXP 	Created pause = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-1.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.1, italic=False, languageStyle='LTR', name='pause', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='+', units='height', win=Window(...), wrapWidth=1)
+40.1177 	EXP 	Created unnamed Rect = Rect(__class__=<class 'psychopy.visual.rect.Rect'>, autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=0, fillColor=array([1, 1, 1]), fillColorSpace='rgb', fillRGB=array([1, 1, 1]), interpolate=True, lineColor=array([1., 1., 1.]), lineColorSpace='rgb', lineRGB=array([1, 1, 1]), lineWidth=1.5, name='unnamed Rect', opacity=1, ori=0.0, pos=array([0., 0.]), size=array([0.01, 0.1 ]), units='norm', vertices=ndarray(...), win=Window(...))
+40.1205 	EXP 	window1: mouseVisible = True
+40.1440 	EXP 	Created ratingScale = RatingScale(__class__=type(...), acceptKeys=['return'], acceptPreText=UNKNOWN, acceptSize=UNKNOWN, acceptText=UNKNOWN, autoLog=True, choices=False, colorSpace='rgb', depth=0, disappear=False, flipVert=False, high=100, kwargs=UNKNOWN, labels=list(...), leftKeys=['left'], lineColor='white', low=0, marker=Rect(...), markerColor='white', markerExpansion=UNKNOWN, markerStart=None, maxTime=0.0, minTime=0.4, mouseOnly=False, name='ratingScale', noMouse=False, pos=[0.0, 0.0], precision=1, respKeys=[], rightKeys=['right'], scale=None, self=UNKNOWN, showAccept=False, showValue=False, singleClick=False, size=0.6, skipKeys=['tab'], stretch=2.0, textColor='white', textFont='Helvetica Bold', textSize=0.144, tickHeight=-1, tickMarks=100.0, win=Window(...))
+40.1563 	EXP 	Created text_2 = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-2.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.05, italic=False, languageStyle='LTR', name='text_2', opacity=1, ori=0.0, pos=array([0. , 0.4]), rgb=UNKNOWN, text=str(...), units='height', win=Window(...), wrapWidth=1)
+40.1642 	EXP 	Created text_6 = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-3.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.05, italic=False, languageStyle='LTR', name='text_6', opacity=1, ori=0.0, pos=array([ 0. , -0.2]), rgb=UNKNOWN, text='Appuyer sur ESPACE pour poursuivre.', units='height', win=Window(...), wrapWidth=1)
+40.1680 	EXP 	Created text_4 = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.1, italic=False, languageStyle='LTR', name='text_4', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='+', units='height', win=Window(...), wrapWidth=1)
+40.1790 	EXP 	Created text_fin = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.1, italic=False, languageStyle='LTR', name='text_fin', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='Bloc terminé. \n\n', units='height', win=Window(...), wrapWidth=1)
+40.2306 	EXP 	ratingScale: flipVert = False
+40.2306 	EXP 	ratingScale: autoLog = True
+40.2306 	EXP 	text_9: autoDraw = True
+44.2898 	DATA 	Keypress: p
+50.4251 	EXP 	text_9: autoDraw = False
+50.4251 	EXP 	connect: autoDraw = True
+52.3051 	DATA 	Keypress: p
+65.4187 	DATA 	Keypress: p
+67.6433 	EXP 	connect: autoDraw = False
+67.6433 	EXP 	text_welcome_: autoDraw = True
+88.4361 	EXP 	Created sequence: sequential, trialTypes=1, nReps=30, seed=None
+88.4365 	EXP 	New trial (rep=0, index=0): None
+88.6482 	DATA 	Keypress: p
+88.6498 	EXP 	text_welcome_: autoDraw = False
+88.6498 	EXP 	pause: autoDraw = True
+90.8520 	EXP 	RatingScale ratingScale: reset()
+90.8684 	EXP 	pause: autoDraw = False
+90.8684 	EXP 	text_2: autoDraw = True
+90.8684 	EXP 	text_6: autoDraw = True
+92.2153 	DATA 	Keypress: m
+92.6251 	DATA 	Keypress: m
+93.0210 	DATA 	Keypress: m
+94.2809 	DATA 	Keypress: space
+94.4255 	EXP 	ratingScale: autoDraw = False
+94.4255 	EXP 	text_2: autoDraw = False
+94.4255 	EXP 	text_6: autoDraw = False
+94.4255 	EXP 	text_4: autoDraw = True
+103.4374 	EXP 	New trial (rep=1, index=0): None
+103.5434 	EXP 	text_4: autoDraw = False
+103.5434 	EXP 	text_4: autoDraw = False
+103.5434 	EXP 	pause: autoDraw = True
+105.8544 	EXP 	RatingScale ratingScale: reset()
+105.8852 	EXP 	pause: autoDraw = False
+105.8852 	EXP 	text_2: autoDraw = True
+105.8852 	EXP 	text_6: autoDraw = True
+108.8608 	DATA 	Keypress: m
+109.1687 	DATA 	Keypress: m
+110.4487 	DATA 	Keypress: space
+110.6043 	EXP 	ratingScale: autoDraw = False
+110.6043 	EXP 	text_2: autoDraw = False
+110.6043 	EXP 	text_6: autoDraw = False
+110.6043 	EXP 	text_4: autoDraw = True
+118.4398 	EXP 	New trial (rep=2, index=0): None
+118.6462 	EXP 	text_4: autoDraw = False
+118.6462 	EXP 	text_4: autoDraw = False
+118.6462 	EXP 	pause: autoDraw = True
+120.8567 	EXP 	RatingScale ratingScale: reset()
+120.8892 	EXP 	pause: autoDraw = False
+120.8892 	EXP 	text_2: autoDraw = True
+120.8892 	EXP 	text_6: autoDraw = True
+122.4546 	DATA 	Keypress: m
+122.7343 	DATA 	Keypress: m
+123.0112 	DATA 	Keypress: m
+123.5747 	DATA 	Keypress: m
+124.5066 	DATA 	Keypress: space
+124.6574 	EXP 	ratingScale: autoDraw = False
+124.6574 	EXP 	text_2: autoDraw = False
+124.6574 	EXP 	text_6: autoDraw = False
+124.6574 	EXP 	text_4: autoDraw = True
+133.4434 	EXP 	New trial (rep=3, index=0): None
+133.6504 	EXP 	text_4: autoDraw = False
+133.6504 	EXP 	text_4: autoDraw = False
+133.6504 	EXP 	pause: autoDraw = True
+135.8604 	EXP 	RatingScale ratingScale: reset()
+135.8894 	EXP 	pause: autoDraw = False
+135.8894 	EXP 	text_2: autoDraw = True
+135.8894 	EXP 	text_6: autoDraw = True
+137.3808 	DATA 	Keypress: n
+137.5826 	DATA 	Keypress: n
+137.8086 	DATA 	Keypress: n
+138.0255 	DATA 	Keypress: n
+138.2352 	DATA 	Keypress: n
+138.4507 	DATA 	Keypress: n
+138.6745 	DATA 	Keypress: n
+138.8926 	DATA 	Keypress: n
+139.1315 	DATA 	Keypress: n
+139.3655 	DATA 	Keypress: n
+139.6106 	DATA 	Keypress: n
+139.8445 	DATA 	Keypress: n
+141.5885 	DATA 	Keypress: n
+142.3196 	DATA 	Keypress: space
+142.4632 	EXP 	ratingScale: autoDraw = False
+142.4632 	EXP 	text_2: autoDraw = False
+142.4632 	EXP 	text_6: autoDraw = False
+142.4632 	EXP 	text_4: autoDraw = True
+148.4466 	EXP 	New trial (rep=4, index=0): None
+148.6532 	EXP 	text_4: autoDraw = False
+148.6532 	EXP 	text_4: autoDraw = False
+148.6532 	EXP 	pause: autoDraw = True
+150.8626 	EXP 	RatingScale ratingScale: reset()
+150.9030 	EXP 	pause: autoDraw = False
+150.9030 	EXP 	text_2: autoDraw = True
+150.9030 	EXP 	text_6: autoDraw = True
+152.0667 	DATA 	Keypress: n
+152.3294 	DATA 	Keypress: n
+152.5770 	DATA 	Keypress: n
+152.8205 	DATA 	Keypress: n
+153.0721 	DATA 	Keypress: n
+153.3215 	DATA 	Keypress: n
+153.5676 	DATA 	Keypress: n
+153.8276 	DATA 	Keypress: n
+154.0514 	DATA 	Keypress: n
+154.3131 	DATA 	Keypress: n
+154.5814 	DATA 	Keypress: n
+155.2196 	DATA 	Keypress: n
+155.8775 	DATA 	Keypress: space
+156.0384 	EXP 	ratingScale: autoDraw = False
+156.0384 	EXP 	text_2: autoDraw = False
+156.0384 	EXP 	text_6: autoDraw = False
+156.0384 	EXP 	text_4: autoDraw = True
+163.4493 	EXP 	New trial (rep=5, index=0): None
+163.6554 	EXP 	text_4: autoDraw = False
+163.6554 	EXP 	text_4: autoDraw = False
+163.6554 	EXP 	pause: autoDraw = True
+165.8653 	EXP 	RatingScale ratingScale: reset()
+165.9052 	EXP 	pause: autoDraw = False
+165.9052 	EXP 	text_2: autoDraw = True
+165.9052 	EXP 	text_6: autoDraw = True
+167.5728 	DATA 	Keypress: m
+167.8564 	DATA 	Keypress: m
+168.0924 	DATA 	Keypress: m
+168.3285 	DATA 	Keypress: m
+168.5834 	DATA 	Keypress: m
+168.8317 	DATA 	Keypress: m
+169.1975 	DATA 	Keypress: m
+169.8806 	DATA 	Keypress: space
+170.0454 	EXP 	ratingScale: autoDraw = False
+170.0454 	EXP 	text_2: autoDraw = False
+170.0454 	EXP 	text_6: autoDraw = False
+170.0454 	EXP 	text_4: autoDraw = True
+178.4521 	EXP 	New trial (rep=6, index=0): None
+178.6586 	EXP 	text_4: autoDraw = False
+178.6586 	EXP 	text_4: autoDraw = False
+178.6586 	EXP 	pause: autoDraw = True
+180.8679 	EXP 	RatingScale ratingScale: reset()
+180.9078 	EXP 	pause: autoDraw = False
+180.9078 	EXP 	text_2: autoDraw = True
+180.9078 	EXP 	text_6: autoDraw = True
+182.9214 	DATA 	Keypress: n
+184.0153 	DATA 	Keypress: m
+185.0745 	DATA 	Keypress: space
+185.2424 	EXP 	ratingScale: autoDraw = False
+185.2424 	EXP 	text_2: autoDraw = False
+185.2424 	EXP 	text_6: autoDraw = False
+185.2424 	EXP 	text_4: autoDraw = True
+193.4544 	EXP 	New trial (rep=7, index=0): None
+193.6608 	EXP 	text_4: autoDraw = False
+193.6608 	EXP 	text_4: autoDraw = False
+193.6608 	EXP 	pause: autoDraw = True
+195.8706 	EXP 	RatingScale ratingScale: reset()
+195.9095 	EXP 	pause: autoDraw = False
+195.9095 	EXP 	text_2: autoDraw = True
+195.9095 	EXP 	text_6: autoDraw = True
+197.4564 	DATA 	Keypress: m
+197.6711 	DATA 	Keypress: m
+197.9521 	DATA 	Keypress: m
+198.2101 	DATA 	Keypress: m
+198.4633 	DATA 	Keypress: m
+198.7251 	DATA 	Keypress: m
+198.9771 	DATA 	Keypress: m
+199.2451 	DATA 	Keypress: m
+199.4864 	DATA 	Keypress: m
+200.6442 	DATA 	Keypress: space
+200.8034 	EXP 	ratingScale: autoDraw = False
+200.8034 	EXP 	text_2: autoDraw = False
+200.8034 	EXP 	text_6: autoDraw = False
+200.8034 	EXP 	text_4: autoDraw = True
+208.4566 	EXP 	New trial (rep=8, index=0): None
+208.6629 	EXP 	text_4: autoDraw = False
+208.6629 	EXP 	text_4: autoDraw = False
+208.6629 	EXP 	pause: autoDraw = True
+210.8734 	EXP 	RatingScale ratingScale: reset()
+210.9142 	EXP 	pause: autoDraw = False
+210.9142 	EXP 	text_2: autoDraw = True
+210.9142 	EXP 	text_6: autoDraw = True
+211.9683 	DATA 	Keypress: m
+212.2805 	DATA 	Keypress: m
+212.5486 	DATA 	Keypress: m
+212.8203 	DATA 	Keypress: m
+213.0772 	DATA 	Keypress: m
+213.3301 	DATA 	Keypress: m
+213.5972 	DATA 	Keypress: m
+213.8591 	DATA 	Keypress: m
+214.9066 	DATA 	Keypress: n
+215.9018 	DATA 	Keypress: m
+216.5151 	DATA 	Keypress: space
+216.6882 	EXP 	ratingScale: autoDraw = False
+216.6882 	EXP 	text_2: autoDraw = False
+216.6882 	EXP 	text_6: autoDraw = False
+216.6882 	EXP 	text_4: autoDraw = True
+223.4599 	EXP 	New trial (rep=9, index=0): None
+223.6664 	EXP 	text_4: autoDraw = False
+223.6664 	EXP 	text_4: autoDraw = False
+223.6664 	EXP 	pause: autoDraw = True
+225.8764 	EXP 	RatingScale ratingScale: reset()
+225.9159 	EXP 	pause: autoDraw = False
+225.9159 	EXP 	text_2: autoDraw = True
+225.9159 	EXP 	text_6: autoDraw = True
+227.3062 	DATA 	Keypress: m
+227.6562 	DATA 	Keypress: m
+227.9072 	DATA 	Keypress: m
+228.2070 	DATA 	Keypress: m
+228.4801 	DATA 	Keypress: m
+228.7340 	DATA 	Keypress: m
+228.9944 	DATA 	Keypress: m
+229.2680 	DATA 	Keypress: m
+229.5451 	DATA 	Keypress: m
+229.8281 	DATA 	Keypress: m
+230.0840 	DATA 	Keypress: m
+230.7700 	DATA 	Keypress: space
+230.9291 	EXP 	ratingScale: autoDraw = False
+230.9291 	EXP 	text_2: autoDraw = False
+230.9291 	EXP 	text_6: autoDraw = False
+230.9291 	EXP 	text_4: autoDraw = True
+238.4631 	EXP 	New trial (rep=10, index=0): None
+238.6700 	EXP 	text_4: autoDraw = False
+238.6700 	EXP 	text_4: autoDraw = False
+238.6700 	EXP 	pause: autoDraw = True
+240.8774 	EXP 	RatingScale ratingScale: reset()
+240.9184 	EXP 	pause: autoDraw = False
+240.9184 	EXP 	text_2: autoDraw = True
+240.9184 	EXP 	text_6: autoDraw = True
+242.3749 	DATA 	Keypress: m
+242.6692 	DATA 	Keypress: m
+242.9289 	DATA 	Keypress: m
+243.1798 	DATA 	Keypress: m
+243.4330 	DATA 	Keypress: m
+243.6880 	DATA 	Keypress: m
+243.9459 	DATA 	Keypress: m
+244.1988 	DATA 	Keypress: m
+244.4538 	DATA 	Keypress: m
+244.7170 	DATA 	Keypress: m
+245.2789 	DATA 	Keypress: m
+246.6761 	DATA 	Keypress: space
+246.8442 	EXP 	ratingScale: autoDraw = False
+246.8442 	EXP 	text_2: autoDraw = False
+246.8442 	EXP 	text_6: autoDraw = False
+246.8442 	EXP 	text_4: autoDraw = True
+253.4649 	EXP 	New trial (rep=11, index=0): None
+253.6712 	EXP 	text_4: autoDraw = False
+253.6712 	EXP 	text_4: autoDraw = False
+253.6712 	EXP 	pause: autoDraw = True
+255.8817 	EXP 	RatingScale ratingScale: reset()
+255.9207 	EXP 	pause: autoDraw = False
+255.9207 	EXP 	text_2: autoDraw = True
+255.9207 	EXP 	text_6: autoDraw = True
+257.2928 	DATA 	Keypress: m
+258.4000 	DATA 	Keypress: m
+259.7688 	DATA 	Keypress: n
+261.0387 	DATA 	Keypress: m
+261.4919 	DATA 	Keypress: space
+261.6548 	EXP 	ratingScale: autoDraw = False
+261.6548 	EXP 	text_2: autoDraw = False
+261.6548 	EXP 	text_6: autoDraw = False
+261.6548 	EXP 	text_4: autoDraw = True
+268.4677 	EXP 	New trial (rep=12, index=0): None
+268.6740 	EXP 	text_4: autoDraw = False
+268.6740 	EXP 	text_4: autoDraw = False
+268.6740 	EXP 	pause: autoDraw = True
+270.8849 	EXP 	RatingScale ratingScale: reset()
+270.9271 	EXP 	pause: autoDraw = False
+270.9271 	EXP 	text_2: autoDraw = True
+270.9271 	EXP 	text_6: autoDraw = True
+274.6037 	DATA 	Keypress: space
+274.7601 	EXP 	ratingScale: autoDraw = False
+274.7601 	EXP 	text_2: autoDraw = False
+274.7601 	EXP 	text_6: autoDraw = False
+274.7601 	EXP 	text_4: autoDraw = True
+283.4704 	EXP 	New trial (rep=13, index=0): None
+283.6766 	EXP 	text_4: autoDraw = False
+283.6766 	EXP 	text_4: autoDraw = False
+283.6766 	EXP 	pause: autoDraw = True
+285.8878 	EXP 	RatingScale ratingScale: reset()
+285.9305 	EXP 	pause: autoDraw = False
+285.9305 	EXP 	text_2: autoDraw = True
+285.9305 	EXP 	text_6: autoDraw = True
+287.2006 	DATA 	Keypress: n
+287.4617 	DATA 	Keypress: n
+287.7806 	DATA 	Keypress: n
+288.0315 	DATA 	Keypress: n
+289.2556 	DATA 	Keypress: n
+289.9697 	DATA 	Keypress: space
+290.1146 	EXP 	ratingScale: autoDraw = False
+290.1146 	EXP 	text_2: autoDraw = False
+290.1146 	EXP 	text_6: autoDraw = False
+290.1146 	EXP 	text_4: autoDraw = True
+298.4732 	EXP 	New trial (rep=14, index=0): None
+298.6796 	EXP 	text_4: autoDraw = False
+298.6796 	EXP 	text_4: autoDraw = False
+298.6796 	EXP 	pause: autoDraw = True
+300.8903 	EXP 	RatingScale ratingScale: reset()
+300.9293 	EXP 	pause: autoDraw = False
+300.9293 	EXP 	text_2: autoDraw = True
+300.9293 	EXP 	text_6: autoDraw = True
+301.9141 	DATA 	Keypress: m
+302.3935 	DATA 	Keypress: m
+303.3525 	DATA 	Keypress: m
+303.7175 	DATA 	Keypress: m
+304.7285 	DATA 	Keypress: n
+305.1557 	DATA 	Keypress: space
+305.3057 	EXP 	ratingScale: autoDraw = False
+305.3057 	EXP 	text_2: autoDraw = False
+305.3057 	EXP 	text_6: autoDraw = False
+305.3057 	EXP 	text_4: autoDraw = True
+313.4760 	EXP 	New trial (rep=15, index=0): None
+313.6826 	EXP 	text_4: autoDraw = False
+313.6826 	EXP 	text_4: autoDraw = False
+313.6826 	EXP 	pause: autoDraw = True
+315.8931 	EXP 	RatingScale ratingScale: reset()
+315.9323 	EXP 	pause: autoDraw = False
+315.9323 	EXP 	text_2: autoDraw = True
+315.9323 	EXP 	text_6: autoDraw = True
+317.0176 	DATA 	Keypress: n
+318.7424 	DATA 	Keypress: n
+318.9974 	DATA 	Keypress: n
+319.4706 	DATA 	Keypress: space
+319.6307 	EXP 	ratingScale: autoDraw = False
+319.6307 	EXP 	text_2: autoDraw = False
+319.6307 	EXP 	text_6: autoDraw = False
+319.6307 	EXP 	text_4: autoDraw = True
+328.4788 	EXP 	New trial (rep=16, index=0): None
+328.6850 	EXP 	text_4: autoDraw = False
+328.6850 	EXP 	text_4: autoDraw = False
+328.6850 	EXP 	pause: autoDraw = True
+330.8958 	EXP 	RatingScale ratingScale: reset()
+330.9358 	EXP 	pause: autoDraw = False
+330.9358 	EXP 	text_2: autoDraw = True
+330.9358 	EXP 	text_6: autoDraw = True
+331.9713 	DATA 	Keypress: n
+335.5094 	DATA 	Keypress: m
+335.8903 	DATA 	Keypress: space
+336.0522 	EXP 	ratingScale: autoDraw = False
+336.0522 	EXP 	text_2: autoDraw = False
+336.0522 	EXP 	text_6: autoDraw = False
+336.0522 	EXP 	text_4: autoDraw = True
+343.4815 	EXP 	New trial (rep=17, index=0): None
+343.6890 	EXP 	text_4: autoDraw = False
+343.6890 	EXP 	text_4: autoDraw = False
+343.6890 	EXP 	pause: autoDraw = True
+345.8987 	EXP 	RatingScale ratingScale: reset()
+345.9373 	EXP 	pause: autoDraw = False
+345.9373 	EXP 	text_2: autoDraw = True
+345.9373 	EXP 	text_6: autoDraw = True
+348.2865 	DATA 	Keypress: m
+348.8694 	DATA 	Keypress: m
+350.1077 	DATA 	Keypress: space
+350.2493 	EXP 	ratingScale: autoDraw = False
+350.2493 	EXP 	text_2: autoDraw = False
+350.2493 	EXP 	text_6: autoDraw = False
+350.2493 	EXP 	text_4: autoDraw = True
+358.4843 	EXP 	New trial (rep=18, index=0): None
+358.6905 	EXP 	text_4: autoDraw = False
+358.6905 	EXP 	text_4: autoDraw = False
+358.6905 	EXP 	pause: autoDraw = True
+360.9013 	EXP 	RatingScale ratingScale: reset()
+360.9402 	EXP 	pause: autoDraw = False
+360.9402 	EXP 	text_2: autoDraw = True
+360.9402 	EXP 	text_6: autoDraw = True
+362.2522 	DATA 	Keypress: m
+362.6111 	DATA 	Keypress: m
+362.9400 	DATA 	Keypress: m
+363.5581 	DATA 	Keypress: space
+363.7219 	EXP 	ratingScale: autoDraw = False
+363.7219 	EXP 	text_2: autoDraw = False
+363.7219 	EXP 	text_6: autoDraw = False
+363.7219 	EXP 	text_4: autoDraw = True
+373.4870 	EXP 	New trial (rep=19, index=0): None
+373.6938 	EXP 	text_4: autoDraw = False
+373.6938 	EXP 	text_4: autoDraw = False
+373.6938 	EXP 	pause: autoDraw = True
+375.9041 	EXP 	RatingScale ratingScale: reset()
+375.9446 	EXP 	pause: autoDraw = False
+375.9446 	EXP 	text_2: autoDraw = True
+375.9446 	EXP 	text_6: autoDraw = True
+378.5412 	DATA 	Keypress: m
+379.0323 	DATA 	Keypress: space
+379.1740 	EXP 	ratingScale: autoDraw = False
+379.1740 	EXP 	text_2: autoDraw = False
+379.1740 	EXP 	text_6: autoDraw = False
+379.1740 	EXP 	text_4: autoDraw = True
+388.4908 	EXP 	New trial (rep=20, index=0): None
+388.6972 	EXP 	text_4: autoDraw = False
+388.6972 	EXP 	text_4: autoDraw = False
+388.6972 	EXP 	pause: autoDraw = True
+390.9070 	EXP 	RatingScale ratingScale: reset()
+390.9473 	EXP 	pause: autoDraw = False
+390.9473 	EXP 	text_2: autoDraw = True
+390.9473 	EXP 	text_6: autoDraw = True
+392.2075 	DATA 	Keypress: n
+392.4861 	DATA 	Keypress: n
+392.7691 	DATA 	Keypress: n
+393.0149 	DATA 	Keypress: n
+393.5041 	DATA 	Keypress: space
+393.6660 	EXP 	ratingScale: autoDraw = False
+393.6660 	EXP 	text_2: autoDraw = False
+393.6660 	EXP 	text_6: autoDraw = False
+393.6660 	EXP 	text_4: autoDraw = True
+403.4925 	EXP 	New trial (rep=21, index=0): None
+403.6992 	EXP 	text_4: autoDraw = False
+403.6992 	EXP 	text_4: autoDraw = False
+403.6992 	EXP 	pause: autoDraw = True
+405.9100 	EXP 	RatingScale ratingScale: reset()
+405.9501 	EXP 	pause: autoDraw = False
+405.9501 	EXP 	text_2: autoDraw = True
+405.9501 	EXP 	text_6: autoDraw = True
+407.8798 	DATA 	Keypress: m
+408.5678 	DATA 	Keypress: space
+408.7270 	EXP 	ratingScale: autoDraw = False
+408.7270 	EXP 	text_2: autoDraw = False
+408.7270 	EXP 	text_6: autoDraw = False
+408.7270 	EXP 	text_4: autoDraw = True
+418.4953 	EXP 	New trial (rep=22, index=0): None
+418.7018 	EXP 	text_4: autoDraw = False
+418.7018 	EXP 	text_4: autoDraw = False
+418.7018 	EXP 	pause: autoDraw = True
+420.9122 	EXP 	RatingScale ratingScale: reset()
+420.9540 	EXP 	pause: autoDraw = False
+420.9540 	EXP 	text_2: autoDraw = True
+420.9540 	EXP 	text_6: autoDraw = True
+422.0488 	DATA 	Keypress: n
+423.9893 	DATA 	Keypress: n
+427.1676 	DATA 	Keypress: space
+427.3110 	EXP 	ratingScale: autoDraw = False
+427.3110 	EXP 	text_2: autoDraw = False
+427.3110 	EXP 	text_6: autoDraw = False
+427.3110 	EXP 	text_4: autoDraw = True
+433.4991 	EXP 	New trial (rep=23, index=0): None
+433.7067 	EXP 	text_4: autoDraw = False
+433.7067 	EXP 	text_4: autoDraw = False
+433.7067 	EXP 	pause: autoDraw = True
+435.9152 	EXP 	RatingScale ratingScale: reset()
+435.9551 	EXP 	pause: autoDraw = False
+435.9551 	EXP 	text_2: autoDraw = True
+435.9551 	EXP 	text_6: autoDraw = True
+437.0761 	DATA 	Keypress: n
+438.3846 	DATA 	Keypress: space
+438.5614 	EXP 	ratingScale: autoDraw = False
+438.5614 	EXP 	text_2: autoDraw = False
+438.5614 	EXP 	text_6: autoDraw = False
+438.5614 	EXP 	text_4: autoDraw = True
+448.5009 	EXP 	New trial (rep=24, index=0): None
+448.7075 	EXP 	text_4: autoDraw = False
+448.7075 	EXP 	text_4: autoDraw = False
+448.7075 	EXP 	pause: autoDraw = True
+450.9180 	EXP 	RatingScale ratingScale: reset()
+450.9595 	EXP 	pause: autoDraw = False
+450.9595 	EXP 	text_2: autoDraw = True
+450.9595 	EXP 	text_6: autoDraw = True
+451.9277 	DATA 	Keypress: n
+453.4807 	DATA 	Keypress: n
+454.0285 	DATA 	Keypress: space
+454.1719 	EXP 	ratingScale: autoDraw = False
+454.1719 	EXP 	text_2: autoDraw = False
+454.1719 	EXP 	text_6: autoDraw = False
+454.1719 	EXP 	text_4: autoDraw = True
+463.5036 	EXP 	New trial (rep=25, index=0): None
+463.7102 	EXP 	text_4: autoDraw = False
+463.7102 	EXP 	text_4: autoDraw = False
+463.7102 	EXP 	pause: autoDraw = True
+465.9214 	EXP 	RatingScale ratingScale: reset()
+465.9644 	EXP 	pause: autoDraw = False
+465.9644 	EXP 	text_2: autoDraw = True
+465.9644 	EXP 	text_6: autoDraw = True
+467.1242 	DATA 	Keypress: n
+471.0166 	DATA 	Keypress: space
+471.1806 	EXP 	ratingScale: autoDraw = False
+471.1806 	EXP 	text_2: autoDraw = False
+471.1806 	EXP 	text_6: autoDraw = False
+471.1806 	EXP 	text_4: autoDraw = True
+478.5064 	EXP 	New trial (rep=26, index=0): None
+478.7131 	EXP 	text_4: autoDraw = False
+478.7131 	EXP 	text_4: autoDraw = False
+478.7131 	EXP 	pause: autoDraw = True
+480.9231 	EXP 	RatingScale ratingScale: reset()
+480.9639 	EXP 	pause: autoDraw = False
+480.9639 	EXP 	text_2: autoDraw = True
+480.9639 	EXP 	text_6: autoDraw = True
+481.8633 	DATA 	Keypress: n
+483.7933 	DATA 	Keypress: space
+483.9468 	EXP 	ratingScale: autoDraw = False
+483.9468 	EXP 	text_2: autoDraw = False
+483.9468 	EXP 	text_6: autoDraw = False
+483.9468 	EXP 	text_4: autoDraw = True
+493.5091 	EXP 	New trial (rep=27, index=0): None
+493.7158 	EXP 	text_4: autoDraw = False
+493.7158 	EXP 	text_4: autoDraw = False
+493.7158 	EXP 	pause: autoDraw = True
+495.9263 	EXP 	RatingScale ratingScale: reset()
+495.9681 	EXP 	pause: autoDraw = False
+495.9681 	EXP 	text_2: autoDraw = True
+495.9681 	EXP 	text_6: autoDraw = True
+498.1473 	DATA 	Keypress: n
+500.7262 	DATA 	Keypress: n
+501.6412 	DATA 	Keypress: m
+502.2471 	DATA 	Keypress: space
+502.4234 	EXP 	ratingScale: autoDraw = False
+502.4234 	EXP 	text_2: autoDraw = False
+502.4234 	EXP 	text_6: autoDraw = False
+502.4234 	EXP 	text_4: autoDraw = True
+508.5129 	EXP 	New trial (rep=28, index=0): None
+508.7194 	EXP 	text_4: autoDraw = False
+508.7194 	EXP 	text_4: autoDraw = False
+508.7194 	EXP 	pause: autoDraw = True
+510.9291 	EXP 	RatingScale ratingScale: reset()
+510.9690 	EXP 	pause: autoDraw = False
+510.9690 	EXP 	text_2: autoDraw = True
+510.9690 	EXP 	text_6: autoDraw = True
+511.9512 	DATA 	Keypress: n
+516.0512 	DATA 	Keypress: n
+517.4454 	DATA 	Keypress: space
+517.5852 	EXP 	ratingScale: autoDraw = False
+517.5852 	EXP 	text_2: autoDraw = False
+517.5852 	EXP 	text_6: autoDraw = False
+517.5852 	EXP 	text_4: autoDraw = True
+523.5144 	EXP 	New trial (rep=29, index=0): None
+523.7205 	EXP 	text_4: autoDraw = False
+523.7205 	EXP 	text_4: autoDraw = False
+523.7205 	EXP 	pause: autoDraw = True
+525.9311 	EXP 	RatingScale ratingScale: reset()
+525.9700 	EXP 	pause: autoDraw = False
+525.9700 	EXP 	text_2: autoDraw = True
+525.9700 	EXP 	text_6: autoDraw = True
+526.9684 	DATA 	Keypress: n
+527.9891 	DATA 	Keypress: space
+528.1423 	EXP 	ratingScale: autoDraw = False
+528.1423 	EXP 	text_2: autoDraw = False
+528.1423 	EXP 	text_6: autoDraw = False
+528.1423 	EXP 	text_4: autoDraw = True
+541.6095 	EXP 	text_4: autoDraw = False
+541.6095 	EXP 	text_4: autoDraw = False
+541.6095 	EXP 	text_fin: autoDraw = True
+545.4427 	DATA 	Keypress: space
+548.5306 	EXP 	text_fin: autoDraw = False
+548.5514 	EXP 	window1: mouseVisible = True
