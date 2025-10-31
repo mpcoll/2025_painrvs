@@ -9,10 +9,7 @@ import pandas as pd
 import numpy as np
 import os
 from os.path import join as opj
-from mne.report import Report
 import matplotlib.pyplot as plt
-from mne.baseline import rescale
-from mne.stats import bootstrap_confidence_interval
 import seaborn as sns
 from coll_lab_eeg_pipeline import (
     plot_tfr_nice_spectro,
@@ -37,10 +34,10 @@ plt.rcParams["font.family"] = "Arial Narrow"
 ###############################
 bidsroot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Output folder
-derivpath = opj(bidsroot, "derivatives")
+derivpath = opj(bidsroot, "derivatives_suppmat")
 
-fig_out_fold = opj(derivpath, "figures")
-stats_out_fold = opj(derivpath, "stats")
+fig_out_fold = opj(derivpath, "figures_suppmat")
+stats_out_fold = opj(derivpath, "stats_suppmat")
 if not os.path.exists(fig_out_fold):
     os.makedirs(fig_out_fold)
 if not os.path.exists(stats_out_fold):
