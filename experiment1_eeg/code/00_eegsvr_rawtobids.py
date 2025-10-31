@@ -1,10 +1,6 @@
 # Author: michel-pierre.coll
-# Date: 2023-10-17
 # Project: eegsvr
 # Description: Convert raw data to BIDS format
-# TODO: Add questionnaires to participant tsv + temp selected
-# TODO: Add physio data to bids
-# TODO add questionnaires
 
 
 """"
@@ -29,16 +25,11 @@ sourcedata
 import json
 import matplotlib.pyplot as plt
 from os.path import join as opj
-
 import pandas as pd
 import numpy as np
 import os
 import mne
 
-
-import pandas as pd
-import json
-import os
 
 
 def eeg_json():
@@ -47,12 +38,12 @@ def eeg_json():
         "TaskDescription": "",
         "Instructions": "See Psychopy scripts for instructions",
         "InstitutionName": "Universite Laval",
-        "EEGChannelCount": 64,
+        "EEGChannelCount": 63,
         "EOGChannelCount": 0,
         "ECGChannelCount": 0,
         "EEGPlacementScheme": "10-10",
         "EEGReference": "FCz",
-        "EEGGround": "AFz",
+        "EEGGround": "Fpz",
         "SamplingFrequency": 500,
         "SoftwareFilters": {
             "Anti-aliasing filter": {"half-amplitude cutoff (Hz)": 250}
@@ -66,35 +57,6 @@ def eeg_json():
     }
 
 
-def channels_file(elec_list):
-    return pd.DataFrame(
-        {
-            "name": elec_list,
-            "type": "EEG",
-            "units": "V",
-            "reference": "FCz",
-            "status": "good",
-        }
-    )
-
-
-def writetojson(outfile, content):
-    """
-    Helper to write a dictionnary to json
-    """
-
-    if not os.path.isfile(outfile):
-        with open(outfile, "w") as outfile:
-            json.dump(content, outfile)
-    else:
-        print("File " + outfile + " already exists.")
-
-
-import pandas as pd
-import json
-import os
-import mne
-
 
 def channels_file(elec_list):
     return pd.DataFrame(
@@ -108,12 +70,12 @@ def channels_file(elec_list):
     )
 
 
-def writetojson(outfile, content):
+def writetojson(outfile, content, overwrite=True):
     """
     Helper to write a dictionnary to json
     """
 
-    if not os.path.isfile(outfile):
+    if not os.path.isfile(outfile) or overwrite:
         with open(outfile, "w") as outfile:
             json.dump(content, outfile)
     else:
@@ -200,11 +162,11 @@ elec_list = {
 
 # Find participants in source directory
 
-part_all = part = [
+part_all = [
     p
     for p in os.listdir(source_dir)
     if os.path.isdir(opj(source_dir, p))
-    and "sub-" in p   and int(p[-3:]) > 8
+    and "sub-" in p   and int(p[-3:]) > 11
 ]
 part_all = ['sub-' + p[-3:] for p in part_all]
 part_all.sort()
@@ -626,6 +588,14 @@ for p in part:
 
         # Drop channels not in new system
         raw.drop_channels(["FCz", "Iz"])
+        
+        # Save updated channels file
+        channels_file(raw.ch_names).to_csv(
+            opj(bids_dir, p_out, "eeg", outname.replace("_eeg.vhdr", "_channels.tsv")),
+            index=False,
+            sep="\t",
+        )
+
 
         # Export to brainvision format
         mne.export.export_raw(
@@ -719,11 +689,12 @@ for p in part:
         plt.close()
 
         # Save temperature and events frame
-        all_temp_frames.to_csv(
-            opj(bids_dir, p_out, "eeg", outname.replace("_eeg.vhdr", "_stim.tsv")),
-            sep="\t",
-            index=False,
-        )
+        # NOt necessary as temp are now in events file and synced to EEG
+        # all_temp_frames.to_csv(
+        #     opj(bids_dir, p_out, "eeg", outname.replace("_eeg.vhdr", "_stim.tsv")),
+        #     sep="\t",
+        #     index=False,
+        # )
 
         events_frame = events_frame.drop(columns=["value"])
         events_frame.to_csv(
@@ -1160,6 +1131,7 @@ for p in part:
             opj(bids_dir, p_out, "eeg", outname.replace(".vhdr", ".json")), eeg_json_out
         )
 
+
         # Plot temperature and triggers to check alignment
         plt.figure(figsize=(20, 4))
         plt.plot(
@@ -1231,11 +1203,11 @@ for p in part:
         plt.close()
 
         # Save temperature and events frame
-        all_temp_frames.to_csv(
-            opj(bids_dir, p_out, "eeg", outname.replace("_eeg.vhdr", "_stim.tsv")),
-            sep="\t",
-            index=False,
-        )
+        # all_temp_frames.to_csv(
+        #     opj(bids_dir, p_out, "eeg", outname.replace("_eeg.vhdr", "_stim.tsv")),
+        #     sep="\t",
+        #     index=False,
+        # )
 
         events_frame.to_csv(
             opj(bids_dir, p_out, "eeg", outname.replace("_eeg.vhdr", "_events.tsv")),
@@ -1274,13 +1246,13 @@ for p in part:
 
     part_frame.loc[p, "gender"] = socio.loc[p, "Quel est votre genre? "]
 
-    part_frame.loc[p, "handedness"] = socio.loc[p, "Quelle est votre main dominante? "]
+    part_frame.loc[p, "handedness_french"] = socio.loc[p, "Quelle est votre main dominante? "]
     if str(socio.loc[p, "Quelle est votre main dominante? "]) == "Droite":
-        part_frame.loc[p, "right_handed"] = 1
+        part_frame.loc[p, "handedness"] = "right"
     elif str(socio.loc[p, "Quelle est votre main dominante? "]) == "Gauche":
-        part_frame.loc[p, "right_handed"] = 0
+        part_frame.loc[p, "handedness"] = "left"
     else:
-        part_frame.loc[p, "right_handed"] = "nan"
+        part_frame.loc[p, "handedness"] = "ambidextrous"
 
     # Add all other data to the frame
     for c in range(len(socio.columns)):
@@ -1351,20 +1323,25 @@ for p in journal.index:
             p, journal.columns[c]
         ]
 
+# Drop rows with sex is nan
+part_frame = part_frame[part_frame["sex"].notna()]
 
 # Fill empty values with "nan"
-part_frame = part_frame.fillna("nan")
+part_frame = part_frame.fillna("n/a")
 
 # # Create participants.tsv file
 part_frame.reset_index(drop=False).to_csv(
     opj(bids_dir, "participants_full.tsv"), sep="\t", index=False
 )
 
+
+
 # Create a simple participants.tsv file, mne-bids does not like the full one
 part_frame_simple = part_frame.copy()
 part_frame_simple = part_frame_simple[
     [   "sex",
-        "age"]]
+        "age",
+        'handedness']]
 part_frame_simple.reset_index(drop=False).to_csv(
     opj(bids_dir, "participants.tsv"), sep="\t", index=False
 )

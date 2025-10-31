@@ -338,7 +338,7 @@ ax.set_xlabel("Stimulation condition", fontsize=12)
 ax.set_ylabel("Pain rating", fontsize=12)
 ax.tick_params(labelsize=10)
 plt.savefig(
-    opj(derivpath, "figures", "behav_pain_intensity_v4.svg"),
+    opj(derivpath, "figures", "behav_pain_intensity_v5.svg"),
     dpi=800,
     bbox_inches="tight",
 )
@@ -361,7 +361,10 @@ behav_40 = all_behav_plt2[all_behav_plt2["Hz_condition"] == "42hz"]
 
 
 assert list(behav_cont["participant"].values) == list(behav_10["participant"].values)
+assert list(behav_cont["participant"].values) == list(behav_20["participant"].values)
+assert list(behav_cont["participant"].values) == list(behav_40["participant"].values)
 
+# Calculate difference as percentage of the 0-10 scale
 contvs10 = (
     (behav_10["subResponse"].values - behav_cont["subResponse"].values) / 10 * 100
 )
@@ -413,7 +416,7 @@ sns.stripplot(
 )
 plt.axhline(0, color="black", linestyle="--", lw=1)
 plt.xlabel("Frequency vs. control", fontsize=11)
-plt.ylabel("Pain rating % change", fontsize=11)
+plt.ylabel("Pain rating difference (% of scale)", fontsize=11)
 plt.tick_params(labelsize=9)
 plt.savefig(
     opj(derivpath, "figures", "behav_pain_intensity_diff.svg"),

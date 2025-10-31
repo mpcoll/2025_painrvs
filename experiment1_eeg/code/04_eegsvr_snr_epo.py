@@ -8,8 +8,6 @@ from os.path import join as opj
 import matplotlib.pyplot as plt
 from scipy.signal import find_peaks
 import matplotlib.font_manager as fm
-
-import matplotlib.font_manager as fm
 import matplotlib
 
 
@@ -109,7 +107,7 @@ for p in part:
         gfp_freq_list = []  # Init empty list
 
         # epoch
-        epochs = epo[condition]
+        epochs = epo[condition] # Select both Hi and Lo pain
 
         # Pad epochs to 10 s to get 0.1 Hz resolution
         pad_s = (

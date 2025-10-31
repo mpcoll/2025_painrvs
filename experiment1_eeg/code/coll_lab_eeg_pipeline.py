@@ -176,7 +176,7 @@ def run_bads_detection(
     # For some datasets, same file is in sourcedata, root or derivatives because dataset is a modified BIDS
     # Remove sourcedata and derivatives files
     eeg_files = [
-        f for f in eeg_files if "sourcedata" not in f or "derivatives" not in f
+        f for f in eeg_files if "sourcedata" not in f and "derivatives" not in f
     ]
     if subjects != "all":
         # If subjects is not 'all', filter the eeg_files list
