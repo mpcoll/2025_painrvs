@@ -89,6 +89,7 @@ socio_data.index = socio_data["participant_id"]
 
 # Create derivatives folder if not exists
 if not os.path.exists("../derivatives"):
+    os.makedirs("../derivatives")
     os.makedirs("../derivatives/figures")
     os.makedirs("../derivatives/stats")
 
@@ -352,7 +353,7 @@ pal = [sns.color_palette("viridis")[1], sns.color_palette("viridis")[4]]
 plt_dat["ordre"] = order * 3
 
 plt_dat["ordre_lab"] = np.where(plt_dat["ordre"] == 1, "1 Hz -> 10 Hz", "10 Hz -> 1 Hz")
-plt_dat["condition"]
+
 f, (ax_top, ax_bottom) = plt.subplots(
     figsize=(4, 3),
     ncols=1,
@@ -524,8 +525,13 @@ out_wide["rating1_vs_base"] = out_wide["rating_1"] - out_wide["rating_base"]
 out_wide["rating10_vs_base"] = out_wide["rating_10"] - out_wide["rating_base"]
 
 out_wide["laser_flag_string"] = np.where(out_wide["laser_flag"] == 1, "Laser", "Shock")
-diff_frame_melt = pd.melt(out_wide, value_vars=[ "rating1_vs_base", "rating10_vs_base"], id_vars=["participant", "laser_flag_string"])
-diff_frame_melt["value"] = diff_frame_melt["value"]
+
+diff_frame_melt = pd.melt(
+    out_wide, 
+    value_vars=["rating1_vs_base", "rating10_vs_base"], 
+    id_vars=["participant", "laser_flag_string"],
+    var_name="condition"  # Add this!
+)
 
 # Do same two figures as before, but add laser vs shock as hue
 pal = 'cividis'
@@ -558,6 +564,7 @@ sns.stripplot(
 plt.xticks([0, 1], ["1 Hz - Baseline", "10 Hz - Baseline"])
 plt.xlabel("Entrainment vs. Baseline", fontsize=12)
 plt.axhline(0, color="k", linestyle="--", linewidth=1)
+plt.ylabel("Rating difference", fontsize=12)
 
 plt.legend(title="Stimulus type", fontsize=10, title_fontsize=10, loc='upper left', frameon=False)
 plt.savefig(
