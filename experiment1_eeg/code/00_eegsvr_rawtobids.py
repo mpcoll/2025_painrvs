@@ -188,6 +188,7 @@ part.sort()
 
 for p in part:
     p_out = p.replace("pilot", "")
+    os.listdir(opj(bids_dir))
     if not os.path.exists(opj(bids_dir, p_out)):
         os.mkdir(opj(bids_dir, p_out))
         os.mkdir(opj(bids_dir, p_out, "eeg"))
@@ -451,10 +452,6 @@ for p in part:
             time_shift.insert(44, 0)
 
         time_shift = 0.75 # Set a fixed time shift for all participants
-        # assert len(time_shift) == 160
-        assert np.all(np.array(time_shift) < 2.0)  # Make sure no time shift is larger than 2 s
-                    
-
 
 
         all_temp_frames_stim = (

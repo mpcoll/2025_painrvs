@@ -32,8 +32,8 @@ part = sorted([s for s in os.listdir(bidsroot) if "sub-" in s])
 # Output folder
 derivpath = opj(bidsroot, "derivatives")
 if not os.path.exists(opj(derivpath, "stats")):
-    os.mkdir(opj(derivpath, "stats"))
-    os.mkdir(opj(derivpath, "figures"))
+    os.makedirs(opj(derivpath, "stats"))
+    os.makedirs(opj(derivpath, "figures"))
 
 
 # Color palette to use
@@ -468,7 +468,7 @@ report.save(
 # Descriptive statistics
 ##############################
 
-part_info = pd.read_csv(opj(bidsroot, "participants_full.tsv"), sep="\t")
+part_info = pd.read_csv(opj(bidsroot, "participants.tsv"), sep="\t")
 
 part_info_desc = part_info.describe()
 

@@ -62,7 +62,7 @@ part = sorted([s for s in os.listdir(derivpath) if "sub-" in s and "._" not in s
 
 
 # read participatns.tsv to get handedness info
-participants_frame = pd.read_csv(opj(bidsroot, "participants_full.tsv"), sep="\t")
+participants_frame = pd.read_csv(opj(bidsroot, "participants.tsv"), sep="\t")
 participants_frame.index = participants_frame["participant_id"]
 
 # Channels to plot

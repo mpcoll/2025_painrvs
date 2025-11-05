@@ -18,8 +18,8 @@ from coll_lab_eeg_pipeline import (
 )
 import pingouin as pg
 
-# %matplotlib inline
-# %matplotlib qt5
+import matplotlib.font_manager as fm
+import matplotlib
 
 # Use arial narrow font
 font_path = "arialnarrow.ttf"
@@ -60,7 +60,7 @@ part = sorted([s for s in os.listdir(derivpath) if "sub-" in s and "._" not in s
 
 
 # read participatns.tsv to get handedness info
-participants_frame = pd.read_csv(opj(bidsroot, "participants_full.tsv"), sep="\t")
+participants_frame = pd.read_csv(opj(bidsroot, "participants.tsv"), sep="\t")
 participants_frame.index = participants_frame["participant_id"]
 
 # Channels to plot
@@ -155,7 +155,7 @@ for p in part:
         )
 
         # Rename channels if left-handed because stimululation was done on the right side
-        if participants_frame.loc[p, "handedness"] == "Gauche":
+        if participants_frame.loc[p, "handedness"] == "left":
             if cond == "20Hi":
                 n_left_handed += 1
             print("Flipping channels for left-handed participant:", p)
