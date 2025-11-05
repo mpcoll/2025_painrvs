@@ -1,4 +1,4 @@
-# Code for manuscript - No effect of rhythmic visual stimulation on experimental pain perception
+# Code for manuscript _No effect of rhythmic visual stimulation on experimental pain perception_
 
 ### This repository contains the code used for data analysis and figure generation for the manuscript titled "No effect of rhythmic visual stimulation on experimental pain perception".
 
