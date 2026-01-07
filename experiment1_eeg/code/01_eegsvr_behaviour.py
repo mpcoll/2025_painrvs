@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import pingouin as pg
 from mne.report import Report
-import matplotlib
+import matplotlib as mpl
 import matplotlib.font_manager as fm
 
 ###############################
@@ -20,9 +20,13 @@ bidsroot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 # Load arial narrow font for nice plots
+# Use arial narrow font
 font_path = "arialnarrow.ttf"
+fm.fontManager.addfont(font_path)
 font_prop = fm.FontProperties(fname=font_path)
-matplotlib.rc("font", family=font_prop.get_name())
+mpl.rcParams["font.family"] = font_prop.get_name()
+mpl.rcParams["font.sans-serif"] = [font_prop.get_name()]
+
 
 
 # Get participants

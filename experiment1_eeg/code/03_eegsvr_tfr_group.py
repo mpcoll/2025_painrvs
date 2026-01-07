@@ -19,13 +19,14 @@ from coll_lab_eeg_pipeline import (
 import pingouin as pg
 
 import matplotlib.font_manager as fm
-import matplotlib
+import matplotlib as mpl
 
 # Use arial narrow font
 font_path = "arialnarrow.ttf"
+fm.fontManager.addfont(font_path)
 font_prop = fm.FontProperties(fname=font_path)
-matplotlib.rc("font", family=font_prop.get_name())
-plt.rcParams["font.family"] = "Arial Narrow"
+mpl.rcParams["font.family"] = font_prop.get_name()
+mpl.rcParams["font.sans-serif"] = [font_prop.get_name()]
 
 ###############################
 # Parameters
