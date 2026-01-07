@@ -3,20 +3,22 @@ import numpy as np
 import pandas as pd
 import os
 from os.path import join as opj
-import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
 import matplotlib
 from datetime import datetime
 import pingouin as pg
 import matplotlib.font_manager as fm
-import matplotlib
+import matplotlib as mpl
+import matplotlib.pyplot as plt
 
 
 # Use arial narrow font
 font_path = "arialnarrow.ttf"
+fm.fontManager.addfont(font_path)
 font_prop = fm.FontProperties(fname=font_path)
-matplotlib.rc("font", family=font_prop.get_name())
-plt.rcParams["font.family"] = "Arial Narrow"
+mpl.rcParams["font.family"] = font_prop.get_name()
+mpl.rcParams["font.sans-serif"] = [font_prop.get_name()]
+
 
 
 
@@ -445,7 +447,7 @@ sns.stripplot(
     x="condition",
     y="rating",
     data=plt_dat,
-    jitter=0.1, 
+    jitter=0, 
     hue="condition",
     alpha=0.3,
     palette=pal,
