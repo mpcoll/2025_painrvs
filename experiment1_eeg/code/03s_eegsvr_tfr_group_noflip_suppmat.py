@@ -34,7 +34,8 @@ plt.rcParams["font.family"] = "Arial Narrow"
 ###############################
 bidsroot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Output folder
-derivpath = opj(bidsroot, "derivatives_suppmat")
+derivpath = opj(bidsroot, "derivatives")
+
 
 fig_out_fold = opj(derivpath, "figures_suppmat")
 stats_out_fold = opj(derivpath, "stats_suppmat")
