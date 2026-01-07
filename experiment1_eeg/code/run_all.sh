@@ -20,7 +20,7 @@
 ######################################
 
 # Raw to BIDS conversion (only needed if starting from raw data, skip if using shared BIDS dataset)
-# python 00_eegsvr_rawtobids.py || exit 1
+#python 00_eegsvr_rawtobids.py || exit 1
 
 # Behavioural analysis
 python 01_eegsvr_behaviour.py || exit 1
