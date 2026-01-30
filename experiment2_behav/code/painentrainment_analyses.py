@@ -478,6 +478,8 @@ plt.savefig(
     bbox_inches="tight",
 )
 
+
+
 # Bar plot according to condition only, with dots of all participants
 # and gray lines connecting them, but split by laser vs shock
 plt_dat["laser_flag"] = np.where(plt_dat["laser_flag"] == 1, "Laser", "Shock")
@@ -522,6 +524,8 @@ plt.savefig(
 
 # Difference vs baseline plot
 
+
+
 # Do difference vs baseline
 out_wide["rating1_vs_base"] = out_wide["rating_1"] - out_wide["rating_base"]
 out_wide["rating10_vs_base"] = out_wide["rating_10"] - out_wide["rating_base"]
@@ -533,6 +537,58 @@ diff_frame_melt = pd.melt(
     value_vars=["rating1_vs_base", "rating10_vs_base"], 
     id_vars=["participant", "laser_flag_string"],
     var_name="condition"  # Add this!
+)
+
+
+
+# Do difference vs baseline
+out_wide["rating1_vs_base"] = out_wide["rating_1"] - out_wide["rating_base"]
+out_wide["rating10_vs_base"] = out_wide["rating_10"] - out_wide["rating_base"]
+
+out_wide["laser_flag_string"] = np.where(out_wide["laser_flag"] == 1, "Laser", "Shock")
+
+diff_frame_melt = pd.melt(
+    out_wide, 
+    value_vars=["rating1_vs_base", "rating10_vs_base"], 
+    id_vars=["participant", "laser_flag_string"],
+    var_name="condition"  # Add this!
+)
+
+# Do same two figures as before, but add laser vs shock as hue
+pal = ["#3C879C", "#2F9178"]
+fig = plt.figure(figsize=(3, 3))
+sns.barplot(
+    x="condition",
+    y="value",
+    data=diff_frame_melt,
+    palette=pal,
+    edgecolor="k",
+    linewidth=1,
+    errorbar=("ci", 95),
+    order=["rating1_vs_base", "rating10_vs_base"],
+)
+sns.stripplot(
+    x="condition",
+    y="value",
+    data=diff_frame_melt,
+    jitter=0.1,
+    alpha=0.5,
+    palette=pal,
+    linewidth=0.5,
+    dodge=False,
+    legend=False,
+    edgecolor="k",
+    order=["rating1_vs_base", "rating10_vs_base"],
+)
+plt.xticks([0, 1], ["1 Hz - Baseline", "10 Hz - Baseline"])
+plt.xlabel("Entrainment vs. Baseline", fontsize=12)
+plt.axhline(0, color="k", linestyle="--", linewidth=1)
+plt.ylabel("Pain rating difference", fontsize=12)
+
+plt.savefig(
+    opj("../derivatives/figures/bar_plot_diff_vs_base.svg"),
+    dpi=800,
+    bbox_inches="tight",
 )
 
 # Do same two figures as before, but add laser vs shock as hue
