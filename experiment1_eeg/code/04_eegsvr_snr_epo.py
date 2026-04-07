@@ -154,16 +154,16 @@ for p in part:
         plt.title(p + ' ' + condition)
 
         # Plot average PSD
-        plt.figure()
-        avg_psd = np.mean(psd.get_data(), axis=(0, 1))
-        peaks, height = find_peaks(snr_avg, height=1.2)
-        plt.scatter(psd.freqs[peaks], avg_psd[peaks], color="r")
-        for x in peaks:
-            plt.text(
-                psd.freqs[x], avg_psd[x], s=str(np.round(psd.freqs[x], 2)), fontsize=8
-            )
+        # plt.figure()
+        # avg_psd = np.mean(psd.get_data(), axis=(0, 1))
+        # peaks, height = find_peaks(snr_avg, height=1.2)
+        # plt.scatter(psd.freqs[peaks], avg_psd[peaks], color="r")
+        # for x in peaks:
+        #     plt.text(
+        #         psd.freqs[x], avg_psd[x], s=str(np.round(psd.freqs[x], 2)), fontsize=8
+        #     )
 
-        plt.plot(psd.freqs, avg_psd, label="Average PSD")
+        # plt.plot(psd.freqs, avg_psd, label="Average PSD")
         psd_data = np.mean(psd.get_data(), axis=(0))
         all_snrs.append(snr)
         all_psd.append(psd_data)
@@ -171,6 +171,7 @@ for p in part:
     all_snrs_parts.append(all_snrs)
     all_psd_parts.append(all_psd)
 
+plt.close("all")
 
 
 # Average SNR all channels
@@ -182,7 +183,7 @@ for idx, i in enumerate(range(len(["10 hz", "20hz", "40hz", "CNhz"]))):
         plot_snr.append(all_snrs_parts[p][i])
 
     ax[idx].plot(psd.freqs, np.nanmean(np.nanmean(plot_snr, axis=0), axis=0))
-    ax[idx].set_title(["10 Hz", "18 Hz", "42 Hz", "Control"][i])
+    ax[idx].set_title(["10 Hz", "18 Hz", "42 Hz", "Control"][i], fontsize=12)
     ax[idx].set_ylim((0.5, 2.5))
     if idx in [2, 3]:
         ax[idx].set_xlabel("Frequency (Hz)", fontsize=12)
@@ -205,8 +206,8 @@ for idx, i in enumerate(range(len(["10hz", "20hz", "40hz", "CNhz"]))):
     ax.plot(psd.freqs, np.nanmean(np.nanmean(plot_snr, axis=0), axis=0))
     ax.set_title(["10 Hz", "18 Hz", "42 Hz", "Control"][i], fontsize=12)
     ax.set_ylim((0.5, 2.5))
-    ax.set_xlabel("Frequency (Hz)", fontsize=10)
-    ax.set_ylabel("Signal to noise ratio (SNR)", fontsize=10)
+    ax.set_xlabel("Frequency (Hz)", fontsize=12)
+    ax.set_ylabel("Signal to noise ratio (SNR)", fontsize=12)
     ax.set_xticks([0, 10, 20, 30, 40, 50, 60])
     ax.spines[["right", "top"]].set_visible(False)
     ax.tick_params(axis="both", which="major", labelsize=8)
@@ -243,10 +244,10 @@ for idx, i in enumerate(range(len(["10hz", "20hz", "40hz", "CNhz"]))):
         )
 
         if idx2 == idx:
-            ax.set_title(str(intervals[idx2]) + " Hz", fontsize=5, y=0.8, weight="bold")
+            ax.set_title(str(intervals[idx2]) + " Hz", fontsize=8, y=0.8, weight="bold")
         else:
             ax.set_title(
-                str(intervals[idx2]) + " Hz", fontsize=5, y=0.8, weight="normal"
+                str(intervals[idx2]) + " Hz", fontsize=8, y=0.8, weight="normal"
             )
 
         fig.savefig(
@@ -272,6 +273,7 @@ for idx, i in enumerate(range(len(["10hz", "20hz", "40hz", "CNhz"]))):
             bbox_inches="tight",
             transparent=True,
         )
+        plt.close("all")
 
 
 # Same but for psd
@@ -306,6 +308,8 @@ for idx, i in enumerate(range(len(["10hz", "20hz", "40hz", "CNhz"]))):
         dpi=800,
         transparent=True,
     )
+    plt.close("all")
+
 
     intervals = [10, 18, 42]
     avg_psd = np.nanmean(plot_psd, axis=0)
@@ -351,3 +355,4 @@ for idx, i in enumerate(range(len(["10hz", "20hz", "40hz", "CNhz"]))):
             transparent=True,
         )
 
+plt.close("all")
