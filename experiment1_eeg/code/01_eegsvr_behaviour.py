@@ -370,13 +370,13 @@ assert list(behav_cont["participant"].values) == list(behav_40["participant"].va
 
 # Calculate difference as percentage of the 0-10 scale
 contvs10 = (
-    (behav_10["subResponse"].values - behav_cont["subResponse"].values) / 10 * 100
+    (behav_10["subResponse"].values - behav_cont["subResponse"].values)
 )
 contvs20 = (
-    (behav_20["subResponse"].values - behav_cont["subResponse"].values) / 10 * 100
+    (behav_20["subResponse"].values - behav_cont["subResponse"].values)
 )
 contvs40 = (
-    (behav_40["subResponse"].values - behav_cont["subResponse"].values) / 10 * 100
+    (behav_40["subResponse"].values - behav_cont["subResponse"].values)
 )
 
 
@@ -420,7 +420,7 @@ sns.stripplot(
 )
 plt.axhline(0, color="black", linestyle="--", lw=1)
 plt.xlabel("Frequency vs. control", fontsize=11)
-plt.ylabel("Pain rating difference (% of scale)", fontsize=11)
+plt.ylabel("Pain rating difference", fontsize=11)
 plt.tick_params(labelsize=9)
 plt.savefig(
     opj(derivpath, "figures", "behav_pain_intensity_diff.svg"),
