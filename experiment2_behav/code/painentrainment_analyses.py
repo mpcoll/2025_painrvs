@@ -10,6 +10,9 @@ import pingouin as pg
 import matplotlib.font_manager as fm
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+import scipy
+import scipy.stats
+from statsmodels.formula.api import ols as smols
 
 
 # Use arial narrow font
@@ -98,9 +101,466 @@ if not os.path.exists("../derivatives"):
 # Count number in each order
 order_count = {1: order.count(1), 2: order.count(2)}
 
+###################################
+# Helper function to check assumptions for ANOVA
+##################################
+
+def check_rm_anova_postulates(
+    data,
+    dv,
+    within,
+    subject,
+    save_path=None,
+    test_name="anova",
+    title=None,
+    alpha=0.05,
+):
+    """Check repeated-measures ANOVA postulates visually and with tests.
+
+    Checks performed:
+        1. Normality of residuals (Shapiro-Wilk + Q-Q plot + histogram)
+        2. Outlier detection (studentized residuals |z| > 3)
+        3. Residuals vs fitted values (homoscedasticity visual check)
+        4. Sphericity (Mauchly's test via pingouin, for factors with >2 levels)
+
+    Parameters
+    ----------
+    data : pd.DataFrame
+        Long-format DataFrame with the data.
+    dv : str
+        Name of the dependent variable column.
+    within : str or list of str
+        Name(s) of the within-subject factor column(s).
+    subject : str
+        Name of the subject/participant column.
+    save_path : str or Path, optional
+        Directory to save figures and summary CSV. If None, figures are
+        displayed but not saved.
+    test_name : str
+        Label used for file names.
+    title : str, optional
+        Human-readable title for figures and console output. If None,
+        defaults to test_name.
+    alpha : float
+        Significance threshold (default 0.05).
+
+    Returns
+    -------
+    summary : pd.DataFrame
+        Summary table of all postulate checks with status (OK/FAIL).
+    """
+    from pathlib import Path
+
+    if isinstance(within, str):
+        within = [within]
+
+    if title is None:
+        title = test_name
+
+    data = data.copy()
+
+    # Build OLS formula
+    within_terms = " * ".join([f"C({w})" for w in within])
+    formula = f"{dv} ~ C({subject}) + {within_terms}"
+    model = smols(formula, data=data).fit()
+    influence = model.get_influence()
+    residuals = influence.resid_studentized_internal
+    fitted = model.fittedvalues
+
+    results = []
+
+    # --- 1. Normality of residuals (Shapiro-Wilk) ---
+    shapiro_stat, shapiro_p = scipy.stats.shapiro(residuals)
+    results.append({
+        "test_name": test_name,
+        "check": "Residual normality (Shapiro-Wilk)",
+        "statistic": f"W={shapiro_stat:.4f}",
+        "p_value": shapiro_p,
+        "threshold": f"p > {alpha}",
+        "status": "OK" if shapiro_p > alpha else "FAIL",
+    })
+
+    # --- 2. Outliers (|studentized residual| > 3.5) ---
+    n_outliers = int(np.sum(np.abs(residuals) > 3.5))
+    max_abs_resid = float(np.max(np.abs(residuals)))
+    results.append({
+        "test_name": test_name,
+        "check": "Residual outliers (|z| > 3.5)",
+        "statistic": f"n={n_outliers}, max|z|={max_abs_resid:.3f}",
+        "p_value": np.nan,
+        "threshold": "n_outliers <= 3.5",
+        "status": "OK" if n_outliers <= 3 else "FAIL",
+    })
+
+    # --- 3. Sphericity (Mauchly) for each within factor with >2 levels ---
+    for w in within:
+        n_levels = data[w].nunique()
+        if n_levels <= 2:
+            results.append({
+                "test_name": test_name,
+                "check": f"Sphericity: {w}",
+                "statistic": "n/a (2 levels)",
+                "p_value": np.nan,
+                "threshold": "Automatic with 2 levels",
+                "status": "OK",
+            })
+        else:
+            try:
+                spher, W, chi2, dof, pval = pg.sphericity(
+                    data, dv=dv, subject=subject, within=w,
+                )
+                results.append({
+                    "test_name": test_name,
+                    "check": f"Sphericity: {w} (Mauchly)",
+                    "statistic": f"W={W:.4f}, chi2={chi2:.3f}, dof={dof}",
+                    "p_value": pval,
+                    "threshold": f"p > {alpha}",
+                    "status": "OK" if bool(spher) else "FAIL",
+                })
+            except Exception as e:
+                results.append({
+                    "test_name": test_name,
+                    "check": f"Sphericity: {w} (Mauchly)",
+                    "statistic": f"Error: {e}",
+                    "p_value": np.nan,
+                    "threshold": f"p > {alpha}",
+                    "status": "SKIP",
+                })
+
+    # Interaction sphericity (only if >1 within factor)
+    if len(within) > 1:
+        try:
+            spher, W, chi2, dof, pval = pg.sphericity(
+                data, dv=dv, subject=subject, within=within,
+            )
+            interaction_label = " x ".join(within)
+            results.append({
+                "test_name": test_name,
+                "check": f"Sphericity: {interaction_label} (Mauchly)",
+                "statistic": f"W={W:.4f}, chi2={chi2:.3f}, dof={dof}",
+                "p_value": pval,
+                "threshold": f"p > {alpha}",
+                "status": "OK" if bool(spher) else "FAIL",
+            })
+        except Exception as e:
+            interaction_label = " x ".join(within)
+            results.append({
+                "test_name": test_name,
+                "check": f"Sphericity: {interaction_label} (Mauchly)",
+                "statistic": f"Error: {e}",
+                "p_value": np.nan,
+                "threshold": f"p > {alpha}",
+                "status": "SKIP",
+            })
+
+    summary = pd.DataFrame(results)
+
+    # --- Visual checks ---
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+    fig.suptitle(f"Postulate checks: {title}", fontsize=14, y=1.02)
+
+    # Q-Q plot
+    ax = axes[0]
+    scipy.stats.probplot(residuals, dist="norm", plot=ax)
+    ax.set_title("Q-Q plot of residuals")
+    ax.get_lines()[0].set_markerfacecolor("#1f77b4")
+    ax.get_lines()[0].set_markeredgecolor("#1f77b4")
+    ax.get_lines()[1].set_color("#d62728")
+    ax.spines[["top", "right"]].set_visible(False)
+
+    # Histogram of residuals
+    ax = axes[1]
+    ax.hist(residuals, bins="auto", edgecolor="black", alpha=0.7, color="#1f77b4")
+    ax.set_title("Histogram of residuals")
+    ax.set_xlabel("Studentized residual")
+    ax.set_ylabel("Count")
+    ax.spines[["top", "right"]].set_visible(False)
+
+    # Residuals vs fitted
+    ax = axes[2]
+    ax.scatter(fitted, residuals, alpha=0.5, s=15, color="#1f77b4", edgecolors="black",
+               linewidths=0.3)
+    ax.axhline(0, color="#d62728", linestyle="--", linewidth=1)
+    ax.set_title("Residuals vs Fitted")
+    ax.set_xlabel("Fitted values")
+    ax.set_ylabel("Studentized residual")
+    ax.spines[["top", "right"]].set_visible(False)
+
+    fig.tight_layout()
+
+    if save_path is not None:
+        save_path = Path(save_path)
+        save_path.mkdir(parents=True, exist_ok=True)
+        fig.savefig(
+            save_path / f"{test_name}_postulate_checks.png",
+            dpi=300, bbox_inches="tight",
+        )
+        summary.to_csv(
+            save_path / f"{test_name}_postulate_checks.csv", index=False,
+        )
+
+    plt.close(fig)
+
+    # Print summary to console
+    print(f"\n{'=' * 60}")
+    print(f"Postulate checks: {title}")
+    print(f"{'=' * 60}")
+    for _, row in summary.iterrows():
+        status_marker = "PASS" if row["status"] == "OK" else row["status"]
+        p_str = f"p={row['p_value']:.4f}" if pd.notna(row["p_value"]) else ""
+        print(f"  [{status_marker:4s}] {row['check']}: {row['statistic']}  {p_str}")
+    print(f"{'=' * 60}\n")
+
+    return summary
+
+
+def check_mixed_anova_postulates(
+    data,
+    dv,
+    within,
+    between,
+    subject,
+    save_path=None,
+    test_name="mixed_anova",
+    title=None,
+    between_labels=None,
+    between_title=None,
+    alpha=0.05,
+):
+    """Check mixed ANOVA postulates visually and with tests.
+
+    Extends check_rm_anova_postulates with equality of variance checks
+    for the between-subjects factor (Levene's test).
+
+    Parameters
+    ----------
+    data : pd.DataFrame
+        Long-format DataFrame.
+    dv : str
+        Dependent variable column.
+    within : str or list of str
+        Within-subject factor(s).
+    between : str
+        Between-subjects factor.
+    subject : str
+        Subject column.
+    save_path : str or Path, optional
+        Directory to save figures and CSV.
+    test_name : str
+        Label for file names.
+    title : str, optional
+        Title for figures.
+    alpha : float
+        Significance threshold.
+
+    Returns
+    -------
+    summary : pd.DataFrame
+        Summary table of all postulate checks.
+    """
+    from pathlib import Path
+
+    if isinstance(within, str):
+        within = [within]
+
+    if title is None:
+        title = test_name
+
+    data = data.copy()
+
+    # Build OLS formula including between-subjects factor
+    within_terms = " * ".join([f"C({w})" for w in within])
+    formula = f"{dv} ~ C({subject}) + {within_terms} * C({between})"
+    model = smols(formula, data=data).fit()
+    influence = model.get_influence()
+    residuals = influence.resid_studentized_internal
+    fitted = model.fittedvalues
+
+    results = []
+
+    # --- 1. Normality of residuals (Shapiro-Wilk) ---
+    shapiro_stat, shapiro_p = scipy.stats.shapiro(residuals)
+    results.append({
+        "test_name": test_name,
+        "check": "Residual normality (Shapiro-Wilk)",
+        "statistic": f"W={shapiro_stat:.4f}",
+        "p_value": shapiro_p,
+        "threshold": f"p > {alpha}",
+        "status": "OK" if shapiro_p > alpha else "FAIL",
+    })
+
+    # --- 2. Outliers (|studentized residual| > 3.5) ---
+    n_outliers = int(np.sum(np.abs(residuals) > 3.5))
+    max_abs_resid = float(np.max(np.abs(residuals)))
+    results.append({
+        "test_name": test_name,
+        "check": "Residual outliers (|z| > 3.5)",
+        "statistic": f"n={n_outliers}, max|z|={max_abs_resid:.3f}",
+        "p_value": np.nan,
+        "threshold": "n_outliers <= 3",
+        "status": "OK" if n_outliers <= 3 else "FAIL",
+    })
+
+    # --- 3. Sphericity (Mauchly) for each within factor with >2 levels ---
+    for w in within:
+        n_levels = data[w].nunique()
+        if n_levels <= 2:
+            results.append({
+                "test_name": test_name,
+                "check": f"Sphericity: {w}",
+                "statistic": "n/a (2 levels)",
+                "p_value": np.nan,
+                "threshold": "Automatic with 2 levels",
+                "status": "OK",
+            })
+        else:
+            try:
+                spher, W, chi2, dof, pval = pg.sphericity(
+                    data, dv=dv, subject=subject, within=w,
+                )
+                results.append({
+                    "test_name": test_name,
+                    "check": f"Sphericity: {w} (Mauchly)",
+                    "statistic": f"W={W:.4f}, chi2={chi2:.3f}, dof={dof}",
+                    "p_value": pval,
+                    "threshold": f"p > {alpha}",
+                    "status": "OK" if bool(spher) else "FAIL",
+                })
+            except Exception as e:
+                results.append({
+                    "test_name": test_name,
+                    "check": f"Sphericity: {w} (Mauchly)",
+                    "statistic": f"Error: {e}",
+                    "p_value": np.nan,
+                    "threshold": f"p > {alpha}",
+                    "status": "SKIP",
+                })
+
+    # --- 4. Equality of variance (Levene's test) across between-subjects groups ---
+    between_groups = [grp[dv].values for _, grp in data.groupby(between)]
+    levene_stat, levene_p = scipy.stats.levene(*between_groups)
+    results.append({
+        "test_name": test_name,
+        "check": f"Equality of variance: {between} (Levene)",
+        "statistic": f"F={levene_stat:.4f}",
+        "p_value": levene_p,
+        "threshold": f"p > {alpha}",
+        "status": "OK" if levene_p > alpha else "FAIL",
+    })
+
+    # Levene's test per within-factor level
+    for w in within:
+        for level in sorted(data[w].unique()):
+            subset = data[data[w] == level]
+            grps = [g[dv].values for _, g in subset.groupby(between)]
+            lev_s, lev_p = scipy.stats.levene(*grps)
+            results.append({
+                "test_name": test_name,
+                "check": f"Equality of variance: {between} at {w}={level} (Levene)",
+                "statistic": f"F={lev_s:.4f}",
+                "p_value": lev_p,
+                "threshold": f"p > {alpha}",
+                "status": "OK" if lev_p > alpha else "FAIL",
+            })
+
+    summary = pd.DataFrame(results)
+
+    # --- Visual checks (2x2 panels) ---
+    fig, axes = plt.subplots(2, 2, figsize=(10, 8))
+    fig.suptitle(f"Postulate checks: {title}", fontsize=14, y=1.02)
+    axes = axes.flatten()
+
+    # Q-Q plot
+    ax = axes[0]
+    scipy.stats.probplot(residuals, dist="norm", plot=ax)
+    ax.set_title("Q-Q plot of residuals")
+    ax.get_lines()[0].set_markerfacecolor("#1f77b4")
+    ax.get_lines()[0].set_markeredgecolor("#1f77b4")
+    ax.get_lines()[1].set_color("#d62728")
+    ax.spines[["top", "right"]].set_visible(False)
+
+    # Histogram of residuals
+    ax = axes[1]
+    ax.hist(residuals, bins="auto", edgecolor="black", alpha=0.7, color="#1f77b4")
+    ax.set_title("Histogram of residuals")
+    ax.set_xlabel("Studentized residual")
+    ax.set_ylabel("Count")
+    ax.spines[["top", "right"]].set_visible(False)
+
+    # Residuals vs fitted
+    ax = axes[2]
+    ax.scatter(fitted, residuals, alpha=0.5, s=15, color="#1f77b4", edgecolors="black",
+               linewidths=0.3)
+    ax.axhline(0, color="#d62728", linestyle="--", linewidth=1)
+    ax.set_title("Residuals vs Fitted")
+    ax.set_xlabel("Fitted values")
+    ax.set_ylabel("Studentized residual")
+    ax.spines[["top", "right"]].set_visible(False)
+
+    # Equality of variance: boxplot of residuals by between-subjects group per within level
+    ax = axes[3]
+    plot_data = data.copy()
+    plot_data["_residual"] = model.resid.values
+    plot_data[between] = plot_data[between].astype(str)
+    within_col = within[0]
+    # Map condition codes to readable labels
+    condition_labels = {"0": "Baseline", "1": "1 Hz", "2": "10 Hz"}
+    plot_data[within_col] = plot_data[within_col].astype(str).map(
+        lambda x: condition_labels.get(x, x)
+    )
+    cond_order = [condition_labels.get(str(v), str(v)) for v in sorted(data[within_col].unique())]
+    # Apply between-subjects labels if provided
+    _between_labels = {str(k): v for k, v in between_labels.items()} if between_labels else {}
+    if _between_labels:
+        plot_data[between] = plot_data[between].map(lambda x: _between_labels.get(x, x))
+    _between_title = between_title if between_title else between
+    sns.boxplot(
+        data=plot_data, x=within_col, y="_residual", hue=between,
+        ax=ax, palette="Set2", linewidth=0.8,
+        order=cond_order, flierprops={"marker": ""},
+    )
+    sns.stripplot(
+        data=plot_data, x=within_col, y="_residual", hue=between,
+        ax=ax, palette="Set2", dodge=True, alpha=0.4, size=3,
+        edgecolor="black", linewidth=0.3, legend=False,
+        order=cond_order,
+    )
+    ax.set_title(f"Residual variance by {_between_title}")
+    ax.set_xlabel("Condition")
+    ax.set_ylabel("Residual")
+    ax.legend(title=_between_title, fontsize=8, title_fontsize=9)
+    ax.spines[["top", "right"]].set_visible(False)
+
+    fig.tight_layout()
+
+    if save_path is not None:
+        save_path = Path(save_path)
+        save_path.mkdir(parents=True, exist_ok=True)
+        fig.savefig(
+            save_path / f"{test_name}_postulate_checks.png",
+            dpi=300, bbox_inches="tight",
+        )
+        summary.to_csv(
+            save_path / f"{test_name}_postulate_checks.csv", index=False,
+        )
+
+    plt.close(fig)
+
+    # Print summary
+    print(f"\n{'=' * 60}")
+    print(f"Postulate checks: {title}")
+    print(f"{'=' * 60}")
+    for _, row in summary.iterrows():
+        status_marker = "PASS" if row["status"] == "OK" else row["status"]
+        p_str = f"p={row['p_value']:.4f}" if pd.notna(row["p_value"]) else ""
+        print(f"  [{status_marker:4s}] {row['check']}: {row['statistic']}  {p_str}")
+    print(f"{'=' * 60}\n")
+
+    return summary
+
 
 ###################################
-# Data handling 
+# Data handling
 ###################################
 
 
@@ -644,7 +1104,30 @@ out = pg.mixed_anova(
 )
 out.to_csv("../derivatives/stats/2Order_3Condition_mixed_anova.csv", index=False)
 
+# Check postulates for 2 Order x 3 Condition mixed ANOVA
+check_mixed_anova_postulates(
+    data=anova_data,
+    dv="rating",
+    within="condition",
+    between="ordre",
+    subject="participant",
+    save_path="../derivatives/stats",
+    test_name="2Order_3Condition_mixed_anova",
+    title="2 (Order) x 3 (Condition) Mixed ANOVA",
+    between_labels={1: "1 Hz → 10 Hz", 2: "10 Hz → 1 Hz"},
+    between_title="Order",
+)
 
+# Check postulates for the within-subjects condition effect (RM ANOVA)
+check_rm_anova_postulates(
+    data=anova_data,
+    dv="rating",
+    within="condition",
+    subject="participant",
+    save_path="../derivatives/stats",
+    test_name="3Condition_rm_anova",
+    title="3 (Condition) RM ANOVA",
+)
 
 # DO ttests for difference vs baseline
 out = pg.ttest(out_wide['rating10_vs_base'], 0)
@@ -657,9 +1140,25 @@ out.to_csv("../derivatives/stats/rating10vsbase_vs_1vsbase_ttest.csv", index=Fal
 
 
 # Additional analyses comparing intensity between laser and shock and interaction with condition and order
+anova_data_laser = all_files_.groupby(["participant", "condition", "laser_flag"]).mean(numeric_only=True).reset_index()
+
 out = pg.mixed_anova(
-    data=all_files_, dv="rating", within="condition", between="laser_flag", subject="participant")
+    data=anova_data_laser, dv="rating", within="condition", between="laser_flag", subject="participant")
 out.to_csv("../derivatives/stats/2LaserShock_3Condition_mixed_anova.csv", index=False)
+
+# Check postulates for 2 LaserShock x 3 Condition mixed ANOVA
+check_mixed_anova_postulates(
+    data=anova_data_laser,
+    dv="rating",
+    within="condition",
+    between="laser_flag",
+    subject="participant",
+    save_path="../derivatives/stats",
+    test_name="2LaserShock_3Condition_mixed_anova",
+    title="2 (Laser/Shock) x 3 (Condition) Mixed ANOVA",
+    between_labels={0: "Shock", 1: "Laser"},
+    between_title="Stimulus type",
+)
 
 
 
